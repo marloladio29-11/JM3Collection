@@ -74,7 +74,7 @@ document.getElementById("checkoutForm").addEventListener("submit",e=>{
   const data=new FormData(e.currentTarget);
   const lines=cart.map(item=>{const p=products.find(x=>x.id===item.id);return `• ${p.name} x${item.qty} — ${money(p.price*item.qty)}`;}).join("\n");
   const message=`Hello JM3 Collection! I would like to place an order:\n\n${lines}\n\nSubtotal: ${money(cartTotal())}\n\nCUSTOMER DETAILS\nName: ${data.get("name")}\nMobile: ${data.get("phone")}\nDelivery address: ${data.get("address")}\nPayment preference: ${data.get("payment")}\nOrder notes: ${data.get("notes")||"None"}\n\nPlease confirm product availability, delivery fee, and payment instructions. Thank you!`;
-  const url="https://wa.me/639946275539?text="+encodeURIComponent(message);
+  const url="https://wa.me/639206658278?text="+encodeURIComponent(message);
   window.open(url,"_blank","noopener");
   showToast("Your order message is ready in WhatsApp");
 });
