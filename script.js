@@ -59,23 +59,23 @@ document.addEventListener("DOMContentLoaded", () => {
     const alt = product.featuredImage && product.featuredImage.altText
       ? product.featuredImage.altText : product.title;
     const price = product.priceRange.minVariantPrice;
-    return \`
+    return `
       <article class="product-card">
         <div class="product-photo">
-          \${image
-            ? \`<img src="\${escapeHtml(image)}" alt="\${escapeHtml(alt)}" loading="lazy">\`
+          ${image
+            ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" loading="lazy">`
             : '<div class="product-no-image">JM3 COLLECTION</div>'}
         </div>
         <div class="product-info">
-          <h3>\${escapeHtml(product.title)}</h3>
-          <p class="product-price">\${money(price.amount, price.currencyCode)}</p>
+          <h3>${escapeHtml(product.title)}</h3>
+          <p class="product-price">${money(price.amount, price.currencyCode)}</p>
           <button class="add-to-bag" type="button"
-            data-variant-id="\${escapeHtml(variant ? variant.id : "")}"
-            \${!variant || !variant.availableForSale ? "disabled" : ""}>
-            \${variant && variant.availableForSale ? "ADD TO BAG" : "SOLD OUT"}
+            data-variant-id="${escapeHtml(variant ? variant.id : "")}"
+            ${!variant || !variant.availableForSale ? "disabled" : ""}>
+            ${variant && variant.availableForSale ? "ADD TO BAG" : "SOLD OUT"}
           </button>
         </div>
-      </article>\`;
+      </article>`;
   }
 
   async function loadProducts(append = false) {
@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadMoreButton.disabled = true;
     loadMoreButton.textContent = "LOADING...";
     if (!append) status.textContent = "Loading our collection...";
-    const query = \`query CollectionProducts($id: ID!, $after: String) {
+    const query = `query CollectionProducts($id: ID!, $after: String) {
       collection(id: $id) {
         products(first: 24, after: $after) {
           edges {
@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
           pageInfo { hasNextPage endCursor }
         }
       }
-    }\`;
+    }`;
     try {
       const data = await shopify(query, {
         id: COLLECTION_GID,
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  const CART_FIELDS = \`
+  const CART_FIELDS = `
     id checkoutUrl
     cost { subtotalAmount { amount currencyCode } }
     lines(first: 50) {
@@ -144,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
       }
-    }\`;
+    }`;
 
   function setDrawer(open) {
     drawer.classList.toggle("is-open", open);
@@ -176,22 +176,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const variant = line.merchandise;
       const product = variant.product;
       const image = product.featuredImage ? product.featuredImage.url : "";
-      return \`
+      return `
         <div class="cart-line">
-          \${image
-            ? \`<img src="\${escapeHtml(image)}" alt="\${escapeHtml(product.title)}">\`
+          ${image
+            ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.title)}">`
             : '<div class="cart-line-placeholder"></div>'}
           <div class="cart-line-details">
-            <strong>\${escapeHtml(product.title)}</strong>
-            <span>\${money(variant.price.amount, variant.price.currencyCode)}</span>
+            <strong>${escapeHtml(product.title)}</strong>
+            <span>${money(variant.price.amount, variant.price.currencyCode)}</span>
             <div class="quantity-control">
-              <button type="button" data-cart-action="decrease" data-line-id="\${escapeHtml(line.id)}" aria-label="Decrease quantity">−</button>
-              <span>\${line.quantity}</span>
-              <button type="button" data-cart-action="increase" data-line-id="\${escapeHtml(line.id)}" aria-label="Increase quantity">+</button>
-              <button type="button" class="remove-line" data-cart-action="remove" data-line-id="\${escapeHtml(line.id)}">Remove</button>
+              <button type="button" data-cart-action="decrease" data-line-id="${escapeHtml(line.id)}" aria-label="Decrease quantity">−</button>
+              <span>${line.quantity}</span>
+              <button type="button" data-cart-action="increase" data-line-id="${escapeHtml(line.id)}" aria-label="Increase quantity">+</button>
+              <button type="button" class="remove-line" data-cart-action="remove" data-line-id="${escapeHtml(line.id)}">Remove</button>
             </div>
           </div>
-        </div>\`;
+        </div>`;
     }).join("");
     const total = cart.cost && cart.cost.subtotalAmount;
     subtotal.textContent = total ? money(total.amount, total.currencyCode) : money(0);
@@ -205,22 +205,22 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       let data;
       if (cart && cart.id) {
-        data = await shopify(\`mutation AddToCart($cartId: ID!, $lines: [CartLineInput!]!) {
+        data = await shopify(`mutation AddToCart($cartId: ID!, $lines: [CartLineInput!]!) {
           cartLinesAdd(cartId: $cartId, lines: $lines) {
-            cart { \${CART_FIELDS} }
+            cart { ${CART_FIELDS} }
             userErrors { message }
           }
-        }\`, { cartId: cart.id, lines: [{ merchandiseId: variantId, quantity: 1 }] });
+        }`, { cartId: cart.id, lines: [{ merchandiseId: variantId, quantity: 1 }] });
         const result = data.cartLinesAdd;
         if (result.userErrors.length) throw new Error(result.userErrors.map(item => item.message).join("; "));
         cart = result.cart;
       } else {
-        data = await shopify(\`mutation CreateCart($input: CartInput!) {
+        data = await shopify(`mutation CreateCart($input: CartInput!) {
           cartCreate(input: $input) {
-            cart { \${CART_FIELDS} }
+            cart { ${CART_FIELDS} }
             userErrors { message }
           }
-        }\`, { input: { lines: [{ merchandiseId: variantId, quantity: 1 }] } });
+        }`, { input: { lines: [{ merchandiseId: variantId, quantity: 1 }] } });
         const result = data.cartCreate;
         if (result.userErrors.length) throw new Error(result.userErrors.map(item => item.message).join("; "));
         cart = result.cart;
@@ -257,23 +257,23 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       if (button.dataset.cartAction === "remove" ||
           (button.dataset.cartAction === "decrease" && line.quantity === 1)) {
-        const data = await shopify(\`mutation RemoveCartLine($cartId: ID!, $lineIds: [ID!]!) {
+        const data = await shopify(`mutation RemoveCartLine($cartId: ID!, $lineIds: [ID!]!) {
           cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
-            cart { \${CART_FIELDS} }
+            cart { ${CART_FIELDS} }
             userErrors { message }
           }
-        }\`, { cartId: cart.id, lineIds: [lineId] });
+        }`, { cartId: cart.id, lineIds: [lineId] });
         const result = data.cartLinesRemove;
         if (result.userErrors.length) throw new Error(result.userErrors[0].message);
         cart = result.cart;
       } else {
         const quantity = line.quantity + (button.dataset.cartAction === "increase" ? 1 : -1);
-        const data = await shopify(\`mutation UpdateCartLine($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+        const data = await shopify(`mutation UpdateCartLine($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
           cartLinesUpdate(cartId: $cartId, lines: $lines) {
-            cart { \${CART_FIELDS} }
+            cart { ${CART_FIELDS} }
             userErrors { message }
           }
-        }\`, { cartId: cart.id, lines: [{ id: lineId, quantity }] });
+        }`, { cartId: cart.id, lines: [{ id: lineId, quantity }] });
         const result = data.cartLinesUpdate;
         if (result.userErrors.length) throw new Error(result.userErrors[0].message);
         cart = result.cart;
@@ -295,9 +295,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const savedId = localStorage.getItem("jm3CartId");
     if (!savedId) return renderCart();
     try {
-      const data = await shopify(\`query RestoreCart($id: ID!) {
-        cart(id: $id) { \${CART_FIELDS} }
-      }\`, { id: savedId });
+      const data = await shopify(`query RestoreCart($id: ID!) {
+        cart(id: $id) { ${CART_FIELDS} }
+      }`, { id: savedId });
       cart = data.cart;
       if (!cart || !cart.lines.nodes.length) {
         localStorage.removeItem("jm3CartId");
