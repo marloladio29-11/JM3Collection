@@ -1,23 +1,10 @@
 
-// JM3 Collection - Shopify Integrated Storefront
+/* =========================================
+   JM3 COLLECTION
+   Website Interactions
+========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
-
-  // MOBILE NAVIGATION
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      mainNav.classList.toggle("show");
-    });
-
-    document.querySelectorAll("#mainNav a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("show");
-      });
-    });
-  }
 
   // AUTOMATIC FOOTER YEAR
   const year = document.getElementById("year");
@@ -26,32 +13,76 @@ document.addEventListener("DOMContentLoaded", function () {
     year.textContent = new Date().getFullYear();
   }
 
-  // HIDE OLD CUSTOM SHOPPING CART
-  const oldCartButton = document.getElementById("openCart");
-  const oldCartDrawer = document.getElementById("cartDrawer");
-  const oldDrawerBackdrop = document.getElementById("drawerBackdrop");
-  const oldCheckout = document.getElementById("checkoutBackdrop");
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
 
-  if (oldCartButton) oldCartButton.style.display = "none";
-  if (oldCartDrawer) oldCartDrawer.style.display = "none";
-  if (oldDrawerBackdrop) oldDrawerBackdrop.style.display = "none";
-  if (oldCheckout) oldCheckout.style.display = "none";
+  if (menuToggle && mainNav) {
 
-  // HIDE OLD PRODUCT FILTERS
-  const filters = document.getElementById("filters");
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mainNav.classList.toggle("show");
 
-  if (filters) {
-    filters.style.display = "none";
+      menuToggle.textContent = isOpen ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    // CLOSE MENU AFTER CLICKING A LINK
+    const navLinks = mainNav.querySelectorAll("a");
+
+    navLinks.forEach(function (link) {
+
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("show");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+
+    });
+
   }
 
-  // REMOVE OLD PRODUCT GRID CONTENT
-  const productGrid = document.getElementById("productGrid");
+  // CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+  document.addEventListener("click", function (event) {
 
-  if (productGrid) {
-    productGrid.innerHTML = "";
-  }
+    if (
+      mainNav &&
+      menuToggle &&
+      !mainNav.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      mainNav.classList.remove("show");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
 
-  // CLEAN UP OLD CART DATA
-  localStorage.removeItem("jm3Cart");
+  });
+
+  // SMOOTH SCROLL FOR INTERNAL LINKS
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+    link.addEventListener("click", function (event) {
+
+      const targetId = link.getAttribute("href");
+
+      if (targetId && targetId !== "#") {
+
+        const target = document.querySelector(targetId);
+
+        if (target) {
+          event.preventDefault();
+
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+          history.replaceState(null, "", targetId);
+        }
+
+      }
+
+    });
+
+  });
 
 });
