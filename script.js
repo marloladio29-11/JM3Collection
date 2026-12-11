@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const SHOP_DOMAIN = "mc2w5c-xs.myshopify.com";
   const STOREFRONT_TOKEN = "9e9f3b82896a543aa9968ba29fdebb0e";
   const API_VERSION = "2026-10";
-  const COLLECTION_GID = "gid://shopify/Collection/513748893914";
   const API_URL = "https://" + SHOP_DOMAIN + "/api/" + API_VERSION + "/graphql.json";
 
   const $ = (selector) => document.querySelector(selector);
@@ -84,28 +83,25 @@ document.addEventListener("DOMContentLoaded", () => {
     loadMoreButton.disabled = true;
     loadMoreButton.textContent = "LOADING...";
     if (!append) status.textContent = "Loading our collection...";
-    const query = `query CollectionProducts($id: ID!, $after: String) {
-      collection(id: $id) {
-        products(first: 24, after: $after) {
-          edges {
-            cursor
-            node {
-              id title handle
-              featuredImage { url altText }
-              priceRange { minVariantPrice { amount currencyCode } }
-              variants(first: 20) { nodes { id availableForSale } }
-            }
+    const query = `query AllStoreProducts($after: String) {
+      products(first: 24, after: $after, sortKey: PRODUCT, reverse: true) {
+        edges {
+          cursor
+          node {
+            id title handle
+            featuredImage { url altText }
+            priceRange { minVariantPrice { amount currencyCode } }
+            variants(first: 20) { nodes { id availableForSale } }
           }
-          pageInfo { hasNextPage endCursor }
         }
+        pageInfo { hasNextPage endCursor }
       }
     }`;
     try {
       const data = await shopify(query, {
-        id: COLLECTION_GID,
         after: append ? productCursor : null
       });
-      const connection = data.collection && data.collection.products;
+      const connection = data.products;
       const edges = connection ? connection.edges : [];
       const products = edges.map(edge => edge.node);
       if (!append) grid.innerHTML = "";
