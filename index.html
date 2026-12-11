@@ -1,219 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3eb">
-  <meta name="description" content="Discover elegant and affordable jewelry at JM3 Collection.">
+  <meta name="description" content="Discover elegant and affordable jewelry and fashion accessories at JM3 Collection.">
   <title>JM3 Collection | Jewelry & Accessories</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-  <!-- ANNOUNCEMENT -->
-  <div class="announcement">
-    A LITTLE ELEGANCE FOR EVERY DAY · WELCOME TO JM3 COLLECTION
-  </div>
-
-  <!-- HEADER -->
+  <div class="announcement">A LITTLE ELEGANCE FOR EVERY DAY <span>·</span> WELCOME TO JM3 COLLECTION</div>
   <header class="site-header">
-    <a href="#home" class="brand">
-      <span class="brand-logo">JM3</span>
-      <span class="brand-text">
-        JM3
-        <small>COLLECTION</small>
-      </span>
+    <a href="#home" class="brand" aria-label="JM3 Collection home">
+      <span class="brand-mark">JM3</span>
+      <span class="brand-name">JM3<small>COLLECTION</small></span>
     </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
-      ☰
-    </button>
-
-    <nav class="main-nav" id="mainNav">
-      <a href="#home">Home</a>
-      <a href="#shop">Shop</a>
-      <a href="#about">Our Story</a>
-      <a href="#contact">Contact</a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Our Story</a><a href="#contact">Contact</a>
     </nav>
-
-    <div class="header-actions"><a href="#shop" class="header-shop">Shop Now ↗</a><button class="cart-open" id="cartOpen" type="button" aria-label="Open shopping bag">Bag <span id="cartCount">0</span></button></div>
+    <div class="header-actions">
+      <a href="#shop" class="header-shop">Shop Now <span>↗</span></a>
+      <button class="cart-open" id="cartOpen" type="button" aria-label="Open shopping bag">Bag <span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
   </header>
 
   <main>
-
-    <!-- HERO -->
     <section class="hero" id="home">
-
       <div class="hero-content">
         <p class="eyebrow">THE BEAUTY OF EVERYDAY DETAILS</p>
-
-        <h1>
-          Elegance is in
-          <span>the little things.</span>
-        </h1>
-
-        <p class="hero-description">
-          Discover beautiful jewelry and fashion accessories
-          that make every moment a little more special.
-          Affordable style, made for you.
-        </p>
-
-        <a href="#shop" class="primary-button">
-          Explore Collection <span>→</span>
-        </a>
-
-        <div class="hero-caption">
-          <span>✧</span> Everyday beauty. Timeless style.
-        </div>
+        <h1>Elegance is in <em>the little things.</em></h1>
+        <p class="hero-description">Discover beautiful jewelry and fashion accessories that make every moment a little more special. Affordable style, made for you.</p>
+        <a href="#shop" class="primary-button">Explore Collection <span>→</span></a>
+        <p class="hero-caption"><span>✧</span> Everyday beauty. Timeless style.</p>
       </div>
-
-      <div class="hero-image">
-        <img
-          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85"
-          alt="Elegant gold jewelry collection"
-        >
-        <div class="image-label">
-          <span>JM3 COLLECTION</span>
-          <strong>Beauty in every detail</strong>
-        </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1400&q=85" alt="Elegant gold jewelry collection">
+        <div class="image-label"><span>JM3 COLLECTION</span><strong>Beauty in every detail</strong></div>
       </div>
-
     </section>
 
-    <!-- BENEFITS -->
-    <section class="benefits">
+    <section class="benefits" aria-label="Why shop JM3 Collection">
       <div><span>✧</span> Affordable Elegance</div>
       <div><span>◇</span> Beautiful Accessories</div>
       <div><span>♡</span> Style for Every Moment</div>
     </section>
 
-    <!-- SHOP -->
     <section class="shop-section section-container" id="shop">
-
       <div class="section-heading">
         <div>
           <p class="eyebrow">THE JM3 COLLECTION</p>
           <h2>Find your perfect piece.</h2>
-          <p class="section-description">
-            Your favorite styles, thoughtfully selected for you.
-          </p>
+          <p class="section-description">Your favorite styles, thoughtfully selected for you.</p>
         </div>
-
         <a href="#contact" class="text-link">Need assistance? →</a>
       </div>
-
-      <!-- SHOPIFY COLLECTION EMBED -->
-      <div class="shopify-container">
-        <div class="shop-toolbar"><p id="shopStatus" class="shop-status">Loading our collection...</p></div>
-        <div id="productGrid" class="product-grid" aria-live="polite"></div>
-      </div>
-
+      <div class="shop-toolbar"><p id="shopStatus" class="shop-status" aria-live="polite">Loading our collection...</p></div>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      <div class="load-more-wrap"><button id="loadMoreButton" class="load-more-button" type="button" hidden>Load More Products</button></div>
     </section>
 
-    <!-- BRAND STORY -->
     <section class="story-section" id="about">
-
-      <div class="story-image">
-        <img
-          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=85"
-          alt="Elegant jewelry details"
-        >
-      </div>
-
+      <div class="story-image"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1200&q=85" alt="Close-up of elegant jewelry details" loading="lazy"></div>
       <div class="story-content">
         <p class="eyebrow">A NOTE FROM JM3</p>
-
         <h2>Made to make you feel beautiful.</h2>
-
-        <p>
-          At JM3 Collection, we believe that beauty is found
-          in the little details. Our collection brings together
-          stylish jewelry and accessories for everyday confidence
-          and special moments.
-        </p>
-
-        <p>
-          Whether you are treating yourself or finding
-          something special for someone you love,
-          there is always a reason to shine.
-        </p>
-
+        <p>At JM3 Collection, we believe that beauty is found in the little details. Our collection brings together stylish jewelry and accessories for everyday confidence and special moments.</p>
+        <p>Whether you are treating yourself or finding something special for someone you love, there is always a reason to shine.</p>
         <a href="#shop" class="text-link">Discover our collection →</a>
       </div>
-
     </section>
 
-    <!-- CONTACT -->
     <section class="contact-section section-container" id="contact">
-
       <p class="eyebrow">LET'S CONNECT</p>
-
       <h2>We're happy to help.</h2>
-
-      <p>
-        Have questions about our products, orders, or delivery?
-        Get in touch with JM3 Collection.
-      </p>
-
+      <p>Have questions about our products, orders, or delivery? Get in touch with JM3 Collection.</p>
       <div class="contact-buttons">
-        <a href="https://wa.me/639206658278"
-           target="_blank" rel="noopener"
-           class="primary-button">
-          Chat on WhatsApp ↗
-        </a>
-
-        <a href="mailto:jm3collection@gmail.com"
-           class="secondary-button">
-          Send an Email
-        </a>
+        <a href="https://wa.me/639206658278" target="_blank" rel="noopener noreferrer" class="primary-button">Chat on WhatsApp ↗</a>
+        <a href="mailto:jm3collection@gmail.com" class="secondary-button">Send an Email</a>
       </div>
-
-      <a class="facebook-link"
-         href="https://www.facebook.com/share/14qW4pMu3z4/"
-         target="_blank" rel="noopener">
-        Find us on Facebook
-      </a>
-
+      <a class="facebook-link" href="https://www.facebook.com/share/14qW4pMu3z4/" target="_blank" rel="noopener noreferrer">Find us on Facebook ↗</a>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
-
     <a href="#home" class="footer-logo">JM3 COLLECTION</a>
-
     <p>Jewelry and fashion accessories for every day.</p>
-
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#shop">Shop</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-
-    <div class="footer-bottom">
-      © <span id="year"></span> JM3 Collection. All rights reserved.
-    </div>
-
+    <div class="footer-links"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div class="footer-bottom">© <span id="year"></span> JM3 Collection. All rights reserved.</div>
   </footer>
 
-  <!-- CUSTOM CART DRAWER: Shopify handles the live cart and checkout -->
   <div class="cart-overlay" id="cartOverlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
-    <div class="cart-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your Bag</h2></div><button class="cart-close" id="cartClose" type="button" aria-label="Close bag">×</button></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true" aria-modal="true" role="dialog">
+    <div class="cart-head">
+      <div><p class="eyebrow">YOUR SELECTION</p><h2>Your Bag</h2></div>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Close shopping bag">×</button>
+    </div>
     <div class="cart-items" id="cartItems"><p class="cart-empty">Your bag is waiting for something beautiful.</p></div>
-    <div class="cart-foot"><div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₱0.00</strong></div><p class="cart-note">Shipping and taxes are calculated at checkout.</p><button class="checkout-button" id="checkoutButton" type="button" disabled>Proceed to Checkout</button></div>
+    <div class="cart-foot">
+      <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">₱0.00</strong></div>
+      <p class="cart-note">Shipping and taxes are calculated at checkout.</p>
+      <button class="checkout-button" id="checkoutButton" type="button" disabled>Proceed to Checkout</button>
+    </div>
   </aside>
-
   <script src="script.js"></script>
-
 </body>
 </html>
