@@ -1,8 +1,9 @@
 
 /* ========================================
-   JM3 COLLECTION - 6 COLUMN SHOP GRID
+   JM3 COLLECTION - RESPONSIVE PRODUCT GRID
 ======================================== */
 
+/* Desktop: 6 products per row */
 .shopify-buy__collection-products {
     display: grid !important;
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
@@ -11,69 +12,6 @@
 }
 
 .shopify-buy__collection-product {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-    .shopify-buy__collection-products {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .shopify-buy__collection-products {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-    }
-}
-
-/* ========================================
-   JM3 COLLECTION - 6 COLUMN SHOP GRID
-======================================== */
-
-.shopify-buy__collection-products {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-    width: 100% !important;
-}
-
-.shopify-buy__collection-product {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-    .shopify-buy__collection-products {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .shopify-buy__collection-products {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-    }
-}
-
-
-
-/* JM3 COLLECTION - 6 PRODUCTS PER ROW */
-
-#collection-component-1797010879643 .shopify-buy__collection-products {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 24px 16px !important;
-}
-
-#collection-component-1797010879643 .shopify-buy__collection-product {
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
@@ -81,16 +19,15 @@
 
 /* Tablet: 3 products per row */
 @media (max-width: 1024px) {
-    #collection-component-1797010879643 .shopify-buy__collection-products {
+    .shopify-buy__collection-products {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
 }
 
 /* Mobile: 2 products per row */
 @media (max-width: 600px) {
-    #collection-component-1797010879643 .shopify-buy__collection-products {
+    .shopify-buy__collection-products {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 16px 10px !important;
+        gap: 12px !important;
     }
 }
-\
