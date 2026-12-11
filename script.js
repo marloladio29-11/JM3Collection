@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     loadMoreButton.textContent = "LOADING...";
     if (!append) status.textContent = "Loading our collection...";
     const query = `query AllStoreProducts($after: String) {
-      products(first: 24, after: $after, sortKey: PRODUCT, reverse: true) {
+      products(first: 24, after: $after, sortKey: CREATED_AT, reverse: true) {
         edges {
           cursor
           node {
