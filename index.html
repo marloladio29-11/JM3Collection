@@ -1,215 +1,371 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="JM3 Collection — stylish jewelry and fashion accessories designed for everyday elegance.">
   <meta name="theme-color" content="#f7f3eb">
-  <title>JM3 Collection | Jewelry & Fashion Accessories</title>
+  <meta name="description" content="Discover elegant and affordable jewelry at JM3 Collection.">
+  <title>JM3 Collection | Jewelry & Accessories</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="announcement">A little elegance for every day · Shop JM3 Collection</div>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="announcement">
+    A LITTLE ELEGANCE FOR EVERY DAY · WELCOME TO JM3 COLLECTION
+  </div>
+
+  <!-- HEADER -->
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="JM3 Collection home">
-      <span class="brand-mark">JM3</span>
-      <span class="brand-name">JM3 <small>COLLECTION</small></span>
+    <a href="#home" class="brand">
+      <span class="brand-logo">JM3</span>
+      <span class="brand-text">
+        JM3
+        <small>COLLECTION</small>
+      </span>
     </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+      ☰
+    </button>
+
     <nav class="main-nav" id="mainNav">
-      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">Our Story</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div class="header-actions">
-      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-      <button class="cart-button" id="openCart" aria-label="Open shopping cart">Bag <span id="cartCount">0</span></button>
-    </div>
+
+    <a href="#shop" class="header-shop">Shop Now ↗</a>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">JM3 COLLECTION</p>
-        <h1>Everyday elegance.<br><em>Made to shine.</em></h1>
-        <p class="hero-description">Stylish jewelry and fashion accessories designed to bring elegance, confidence, and beauty to every occasion — without breaking the budget.</p>
-        <a class="button button-dark" href="#shop">Explore the collection <span>→</span></a>
-        <div class="hero-note"><span>✧</span> Thoughtful details. Timeless style.</div>
-      </div>
-      <div class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85" alt="Elegant gold jewelry arranged on a neutral surface">
-        <div class="photo-caption">THE DETAILS MAKE THE DIFFERENCE</div>
-      </div>
-    </section>
 
-    <section class="trust-strip">
-      <div><span>✧</span> Affordable style</div><div><span>◇</span> Everyday accessories</div><div><span>♡</span> Made for your moments</div>
-    </section>
+      <div class="hero-content">
+        <p class="eyebrow">THE BEAUTY OF EVERYDAY DETAILS</p>
 
-    <section class="shop-section section-wrap" id="shop">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE JM3 EDIT</p><h2>Find your next favorite</h2><p class="muted">A little something to complete your look.</p></div>
-        <div class="filters" id="filters">
-          <button class="filter active" data-category="All">All</button>
-          <button class="filter" data-category="Necklaces">Necklaces</button>
-          <button class="filter" data-category="Bracelets">Bracelets</button>
-          <button class="filter" data-category="Earrings">Earrings</button>
-          <button class="filter" data-category="Sets">Sets</button>
+        <h1>
+          Elegance is in
+          <span>the little things.</span>
+        </h1>
+
+        <p class="hero-description">
+          Discover beautiful jewelry and fashion accessories
+          that make every moment a little more special.
+          Affordable style, made for you.
+        </p>
+
+        <a href="#shop" class="primary-button">
+          Explore Collection <span>→</span>
+        </a>
+
+        <div class="hero-caption">
+          <span>✧</span> Everyday beauty. Timeless style.
         </div>
-        <!--------->
-        Embeded coded Shopify
-
-        <!--------->
       </div>
-          <div id='collection-component-1797010879643'></div>
-          <script type="text/javascript">
-          /*<![CDATA[*/
-          (function () {
-            var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-            if (window.ShopifyBuy) {
-              if (window.ShopifyBuy.UI) {
-                ShopifyBuyInit();
-              } else {
-                loadScript();
-              }
-            } else {
-              loadScript();
-            }
-            function loadScript() {
-              var script = document.createElement('script');
-              script.async = true;
-              script.src = scriptURL;
-              (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(script);
-              script.onload = ShopifyBuyInit;
-            }
-            function ShopifyBuyInit() {
-              var client = ShopifyBuy.buildClient({
-                domain: 'mc2w5c-xs.myshopify.com',
-                storefrontAccessToken: '9e9f3b82896a543aa9968ba29fdebb0e',
-              });
-              ShopifyBuy.UI.onReady(client).then(function (ui) {
-                ui.createComponent('collection', {
-                  id: '513748893914',
-                  node: document.getElementById('collection-component-1797010879643'),
-                  moneyFormat: '%E2%82%B1%7B%7Bamount%7D%7D',
-                  options: {
-            "product": {
-              "styles": {
-                "product": {
-                  "@media (min-width: 601px)": {
-                    "max-width": "calc(25% - 20px)",
-                    "margin-left": "20px",
-                    "margin-bottom": "50px",
-                    "width": "calc(25% - 20px)"
-                  },
-                  "img": {
-                    "height": "calc(100% - 15px)",
-                    "position": "absolute",
-                    "left": "0",
-                    "right": "0",
-                    "top": "0"
-                  },
-                  "imgWrapper": {
-                    "padding-top": "calc(75% + 15px)",
-                    "position": "relative",
-                    "height": "0"
-                  }
-                }
-              },
-              "text": {
-                "button": "Add to cart"
-              }
-            },
-            "productSet": {
-              "styles": {
-                "products": {
-                  "@media (min-width: 601px)": {
-                    "margin-left": "-20px"
-                  }
-                }
-              }
-            },
-            "modalProduct": {
-              "contents": {
-                "img": false,
-                "imgWithCarousel": true,
-                "button": false,
-                "buttonWithQuantity": true
-              },
-              "styles": {
-                "product": {
-                  "@media (min-width: 601px)": {
-                    "max-width": "100%",
-                    "margin-left": "0px",
-                    "margin-bottom": "0px"
-                  }
-                }
-              },
-              "text": {
-                "button": "Add to cart"
-              }
-            },
-            "option": {},
-            "cart": {
-              "text": {
-                "total": "Subtotal",
-                "button": "Checkout"
-              }
-            },
-            "toggle": {}
-          },
-                });
-              });
-            }
-          })();
-          /*]]>*/
-          </script>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85"
+          alt="Elegant gold jewelry collection"
+        >
+        <div class="image-label">
+          <span>JM3 COLLECTION</span>
+          <strong>Beauty in every detail</strong>
+        </div>
+      </div>
+
     </section>
 
+    <!-- BENEFITS -->
+    <section class="benefits">
+      <div><span>✧</span> Affordable Elegance</div>
+      <div><span>◇</span> Beautiful Accessories</div>
+      <div><span>♡</span> Style for Every Moment</div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="shop-section section-container" id="shop">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE JM3 COLLECTION</p>
+          <h2>Find your perfect piece.</h2>
+          <p class="section-description">
+            Your favorite styles, thoughtfully selected for you.
+          </p>
+        </div>
+
+        <a href="#contact" class="text-link">Need assistance? →</a>
+      </div>
+
+      <!-- SHOPIFY COLLECTION EMBED -->
+      <div class="shopify-container">
+        <div id="collection-component-1797010879643"></div>
+      </div>
+
+    </section>
+
+    <!-- BRAND STORY -->
     <section class="story-section" id="about">
-      <div class="story-image"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85" alt="Close-up of elegant jewelry"></div>
-      <div class="story-copy"><p class="eyebrow">A NOTE FROM JM3</p><h2>Beauty in the little things.</h2><p>At JM3 Collection, we believe accessories should make you feel confident and beautiful on any day. Discover stylish pieces for everyday looks, special occasions, and everything in between.</p><a href="#shop" class="text-link">Shop the collection <span>→</span></a></div>
+
+      <div class="story-image">
+        <img
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=85"
+          alt="Elegant jewelry details"
+        >
+      </div>
+
+      <div class="story-content">
+        <p class="eyebrow">A NOTE FROM JM3</p>
+
+        <h2>Made to make you feel beautiful.</h2>
+
+        <p>
+          At JM3 Collection, we believe that beauty is found
+          in the little details. Our collection brings together
+          stylish jewelry and accessories for everyday confidence
+          and special moments.
+        </p>
+
+        <p>
+          Whether you are treating yourself or finding
+          something special for someone you love,
+          there is always a reason to shine.
+        </p>
+
+        <a href="#shop" class="text-link">Discover our collection →</a>
+      </div>
+
     </section>
 
-    <section class="contact-section section-wrap" id="contact">
-      <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
-      <h2>Need a little help?</h2>
-      <p class="muted">Message us about product availability, sizing, delivery, or your order.</p>
-      <div class="contact-links">
-        <a href="https://wa.me/639206658278" target="_blank" rel="noopener">WhatsApp / Call: 639206658278</a>
-        <a href="mailto:jm3collection@gmail.com">jm3collection@gmail.com</a>
-        <a href="https://www.facebook.com/share/14qW4pMu3z4/" target="_blank" rel="noopener">Message JM3 on Facebook</a>
+    <!-- CONTACT -->
+    <section class="contact-section section-container" id="contact">
+
+      <p class="eyebrow">LET'S CONNECT</p>
+
+      <h2>We're happy to help.</h2>
+
+      <p>
+        Have questions about our products, orders, or delivery?
+        Get in touch with JM3 Collection.
+      </p>
+
+      <div class="contact-buttons">
+        <a href="https://wa.me/639206658278"
+           target="_blank" rel="noopener"
+           class="primary-button">
+          Chat on WhatsApp ↗
+        </a>
+
+        <a href="mailto:jm3collection@gmail.com"
+           class="secondary-button">
+          Send an Email
+        </a>
       </div>
+
+      <a class="facebook-link"
+         href="https://www.facebook.com/share/14qW4pMu3z4/"
+         target="_blank" rel="noopener">
+        Find us on Facebook
+      </a>
+
     </section>
+
   </main>
 
-  <footer><a class="footer-brand" href="#home">JM3 COLLECTION</a><p>Jewelry & fashion accessories for every day.</p><small>© <span id="year"></span> JM3 Collection. All rights reserved.</small></footer>
+  <!-- FOOTER -->
+  <footer class="site-footer">
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
-    <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag</h2></div><button class="close-button" id="closeCart" aria-label="Close cart">×</button></div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="cart-footer"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">₱0.00</strong></div><p class="shipping-note">Shipping fee will be confirmed when we contact you.</p><button class="button button-dark full-button" id="checkoutButton">Proceed to order</button><button class="continue-link" id="continueShopping">Continue shopping</button></div>
-  </aside>
+    <a href="#home" class="footer-logo">JM3 COLLECTION</a>
 
-  <div class="modal-backdrop" id="checkoutBackdrop">
-    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button class="close-button modal-close" id="closeCheckout" aria-label="Close checkout">×</button>
-      <p class="eyebrow">ALMOST YOURS</p><h2 id="checkoutTitle">Complete your order</h2>
-      <p class="muted small">Fill in your details. Your order will be sent to JM3 Collection through WhatsApp.</p>
-      <form id="checkoutForm">
-        <label>Full name<input name="name" required placeholder="Your full name"></label>
-        <label>Mobile number<input name="phone" type="tel" required placeholder="09XX XXX XXXX"></label>
-        <label>Delivery address<textarea name="address" rows="3" required placeholder="House number, street, barangay, city"></textarea></label>
-        <label>Payment preference<select name="payment" required><option value="">Choose payment preference</option><option>GCash (details to be confirmed)</option><option>Maya (details to be confirmed)</option><option>Cash on Delivery (subject to availability)</option><option>Bank transfer (details to be confirmed)</option></select></label>
-        <label>Order notes <textarea name="notes" rows="2" placeholder="Color, size, or other requests (optional)"></textarea></label>
-        <div class="checkout-total"><span>Order subtotal</span><strong id="checkoutSubtotal">₱0.00</strong></div>
-        <button class="button button-dark full-button" type="submit">Send order via WhatsApp ↗</button>
-      </form>
-      <p class="fine-print">Your order is a request until JM3 Collection confirms availability, delivery fee, and payment instructions.</p>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
+    <p>Jewelry and fashion accessories for every day.</p>
+
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> JM3 Collection. All rights reserved.
+    </div>
+
+  </footer>
+
+  <!-- SHOPIFY BUY BUTTON SCRIPT -->
+  <script type="text/javascript">
+  (function () {
+    var scriptURL =
+      'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+
+    if (window.ShopifyBuy) {
+      if (window.ShopifyBuy.UI) {
+        ShopifyBuyInit();
+      } else {
+        loadScript();
+      }
+    } else {
+      loadScript();
+    }
+
+    function loadScript() {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = scriptURL;
+      document.head.appendChild(script);
+      script.onload = ShopifyBuyInit;
+    }
+
+    function ShopifyBuyInit() {
+      var client = ShopifyBuy.buildClient({
+        domain: 'mc2w5c-xs.myshopify.com',
+        storefrontAccessToken: '9e9f3b82896a543aa9968ba29fdebb0e'
+      });
+
+      ShopifyBuy.UI.onReady(client).then(function (ui) {
+
+        ui.createComponent('collection', {
+          id: '513748893914',
+
+          node: document.getElementById(
+            'collection-component-1797010879643'
+          ),
+
+          moneyFormat: '%E2%82%B1%7B%7Bamount%7D%7D',
+
+          options: {
+
+            product: {
+              styles: {
+                product: {
+                  "width": "100%",
+                  "max-width": "none",
+                  "margin-bottom": "35px",
+                  "@media (min-width: 601px)": {
+                    "width": "calc(25% - 22px)",
+                    "margin-left": "22px",
+                    "margin-bottom": "45px"
+                  }
+                },
+
+                img: {
+                  "border-radius": "3px"
+                },
+
+                imgWrapper: {
+                  "border-radius": "3px",
+                  "overflow": "hidden"
+                },
+
+                title: {
+                  "font-family": "DM Sans, sans-serif",
+                  "font-size": "14px",
+                  "font-weight": "500",
+                  "color": "#29251f"
+                },
+
+                price: {
+                  "font-family": "DM Sans, sans-serif",
+                  "font-size": "14px",
+                  "font-weight": "600",
+                  "color": "#9c8051"
+                },
+
+                button: {
+                  "font-family": "DM Sans, sans-serif",
+                  "font-size": "11px",
+                  "font-weight": "600",
+                  "letter-spacing": "1px",
+                  "padding": "13px 20px",
+                  "border-radius": "0",
+                  "background-color": "#29251f",
+                  "color": "#ffffff"
+                }
+              },
+
+              text: {
+                button: "ADD TO BAG"
+              }
+            },
+
+            productSet: {
+              styles: {
+                products: {
+                  "justify-content": "center",
+                  "@media (min-width: 601px)": {
+                    "margin-left": "-22px"
+                  }
+                }
+              }
+            },
+
+            modalProduct: {
+              contents: {
+                img: false,
+                imgWithCarousel: true,
+                button: false,
+                buttonWithQuantity: true
+              },
+
+              styles: {
+                product: {
+                  "@media (min-width: 601px)": {
+                    "max-width": "100%",
+                    "margin-left": "0"
+                  }
+                }
+              },
+
+              text: {
+                button: "ADD TO BAG"
+              }
+            },
+
+            cart: {
+              styles: {
+                button: {
+                  "background-color": "#29251f",
+                  "border-radius": "0",
+                  "font-family": "DM Sans, sans-serif"
+                }
+              },
+
+              text: {
+                total: "Subtotal",
+                button: "Checkout"
+              }
+            },
+
+            toggle: {
+              styles: {
+                toggle: {
+                  "background-color": "#29251f",
+                  "border-radius": "0"
+                }
+              }
+            }
+
+          }
+        });
+
+      });
+    }
+  })();
+  </script>
+
   <script src="script.js"></script>
+
 </body>
 </html>
