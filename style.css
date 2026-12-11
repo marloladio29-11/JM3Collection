@@ -8,7 +8,7 @@
   --ivory: #fcfaf6;
   --sand: #e9e0d3;
   --gold: #a8895d;
-  --gold-dark: #806747;
+  --gold-dark: #806747;shop
   --ink: #29251f;
   --muted: #786f63;
   --line: #e6ded2;
@@ -317,9 +317,10 @@ button { font: inherit; }
 }
 .shop-toolbar { display: flex; justify-content: flex-end; margin: -15px 0 18px; }
 .shop-status { color: var(--muted); font-size: 11px; letter-spacing: .4px; }
-.product-grid {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 34px 18px; width: 100%;
+#productGrid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
 }
 .product-card { min-width: 0; }
 .product-photo { overflow: hidden; background: var(--cream); aspect-ratio: 3 / 4; }
